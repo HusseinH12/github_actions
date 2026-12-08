@@ -1,0 +1,17 @@
+name: star event trigger
+on:
+  watch:
+
+jobs:
+  star_job:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: checkout repo
+        uses: actions/checkout@v6.1.0
+
+      - name: log star event
+        run: | 
+            echo "A user has starred or unstarred the repository"
+            echo "event information"
+            echo "$GITHUB_EVENT_PATH"

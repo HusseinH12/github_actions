@@ -1,0 +1,19 @@
+name: manual
+on:
+  workflow_dispatch:
+    inputs:
+      environment: # name of the variable
+        description: "choose environment" # the description for the user
+        required: true # it won’t run without the parameter
+        default: "staging" # if the user didn't provide one, it will be the default
+        type: choice
+        options:
+          - staging
+          - production
+jobs:
+  maual_job:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: echo command
+        run: echo "${{ inputs.environment }}"

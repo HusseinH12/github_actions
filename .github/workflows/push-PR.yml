@@ -1,0 +1,28 @@
+name: push-pr-1
+
+on:
+  push:
+    branches:
+      - main
+      - "release/**"
+    paths:
+      - "src/**"
+  pull_request:
+    branches:
+      - main
+      - "release/**"
+    paths:
+      - "src/**"
+
+jobs:
+  push-pr:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repo
+        uses: actions/checkout@v6.1.0
+
+      - name: Run the bash script
+        run: |
+          echo "Running the bash script..."
+          chmod +x ./src/script.sh
+          ./src/script.sh
